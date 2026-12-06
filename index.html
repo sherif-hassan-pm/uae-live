@@ -62,7 +62,7 @@ body.more #nav{display:grid !important;position:fixed;bottom:70px;left:10px;righ
 @media(min-width:1100px) and (pointer:fine){#nav{display:flex}}
 [dir=rtl] .fav{right:auto;left:10px}#bnav{transform:translateZ(0);will-change:transform}.ver{font-size:10px;color:var(--mut);text-align:center;padding:14px 0 6px}.vtag{font-size:9px;font-weight:700;background:linear-gradient(135deg,#ff4f6d,#ff8a3d);color:#fff;border-radius:8px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle;-webkit-text-fill-color:#fff}
 </style></head><body data-t="light">
-<header><div class="logo">UAE LIVE<span class="vtag">v0.5</span><small data-i="tag">Discover. Explore. Experience.</small></div>
+<header><div class="logo">UAE LIVE<span class="vtag">v0.5.1</span><small data-i="tag">Discover. Explore. Experience.</small></div>
 <nav id="nav"></nav><div class="sp"></div><button class="btn" id="lang">AR</button><button class="btn" id="theme">◐</button></header>
 <main>
 <section id="home" class="on"><div class="hero"><h1 data-i="q">What would you like to experience?</h1><p data-i="herop"></p>
@@ -92,7 +92,7 @@ body.more #nav{display:grid !important;position:fixed;bottom:70px;left:10px;righ
 <section id="ai"><h2 data-i="ai"></h2><div class="chat" id="chat"></div><input id="aiq" type="text" data-ph="aiph"><p class="mut" data-i="aino"></p></section>
 <section id="admin"><h2 data-i="adm"></h2><div class="note" data-i="admn"></div><div style="overflow:auto"><table id="srctab"></table></div></section>
 </main>
-<div class="ver">UAE LIVE v0.5 · 7 Dec 2026</div>
+<div class="ver">UAE LIVE v0.5.1 · 7 Dec 2026</div>
 <div id="bnav"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -166,7 +166,7 @@ function renderAdmin(){$("#srctab").innerHTML=`<tr>${t("cols").map(c=>`<th>${c}<
 function nextWeekend(){const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dubai"}));const d=new Date(now);d.setHours(0,0,0,0);const dow=d.getDay();const add=dow==5||dow==6?0:dow==0?5:(5-dow);const fri=new Date(d);if(dow==6)fri.setDate(d.getDate()-1);else fri.setDate(d.getDate()+add);return [0,1,2].map(i=>{const x=new Date(fri);x.setDate(fri.getDate()+i);return x})}
 function weekend(){const days=nextWeekend(),em=$("#wem").value,ty=$("#wtype").value,bud=$("#wbud").value;const ideas={all:["things to do","things to do","family activities"],family:["family activities","kids","family activities"],romantic:["romantic dinner","sunset cruise","romantic"],adventure:["adventure","desert safari","hiking"],free:["free things to do","free events","free family"],budget:["cheap things to do","budget tours","free events"],luxury:["luxury experience","yacht","luxury"]}[ty];
 const names=[t("fri"),t("sat"),t("sun")];const fmt=d=>d.toLocaleDateString(L=="ar"?"ar-AE":"en-GB",{day:"numeric",month:"short",year:"numeric"});
-const html=days.map((d,i)=>{const q=[ideas[i],bud?"under AED "+bud:"",em?EM[em][0]:"UAE"].filter(Boolean).join(" ");const links=["gyg","grp","vir"].map(id=>{const s=SOURCES.find(x=>x.id==id);return`<a class="btn" target="_blank" rel="noopener" href="${s.u(encodeURIComponent(q))}">${s.n} ↗</a>`}).join(" ");return`<div class="card" style="margin:12px 0;flex-direction:row"><div class="ban g-plan" style="width:92px;height:auto;flex:0 0 92px"><b>${["🌅","🏖️","👨‍👩‍👧"][i]}</b></div><div class="cb"><h3>${names[i]} · ${fmt(d)}</h3><div class="mut">${q}</div><div class="chips">${links}</div></div></div>`}).join("");
+const html=days.map((d,i)=>{const q=[ideas[i],bud?"under AED "+bud:"",em?EM[em][0]:"UAE"].filter(Boolean).join(" ");const links=["gyg","grp","vir"].map(id=>{const s=SOURCES.find(x=>x.id==id);return`<a class="btn" target="_blank" rel="noopener" href="${s.m=="direct"?s.u(encodeURIComponent(q)):"https://www.google.com/search?q="+encodeURIComponent("site:"+s.d+" "+q)}">${s.n} ↗</a>`}).join(" ");return`<div class="card" style="margin:12px 0;flex-direction:row"><div class="ban g-plan" style="width:92px;height:auto;flex:0 0 92px"><b>${["🌅","🏖️","👨‍👩‍👧"][i]}</b></div><div class="cb"><h3>${names[i]} · ${fmt(d)}</h3><div class="mut">${q}</div><div class="chips">${links}</div></div></div>`}).join("");
 $("#wk").innerHTML=html+`<p class="mut">${L=="ar"?"التواريخ محسوبة بتوقيت الإمارات. الاقتراحات روابط بحث وليست فعاليات مؤكدة.":"Dates use UAE time. Suggestions are search links, not confirmed events."}</p>`;$("#homewk").innerHTML=names.map((n,i)=>n+" "+fmt(days[i])).join(" · ")}
 let lastPage=1;function ai(txt){const l=txt.toLowerCase();let em="",cat="",who="",bud="";for(const[k,v]of Object.entries(EM))if(l.includes(v[0].toLowerCase())||l.includes(v[1]))em=k;if(l.includes("sharjah"))em="sharjah";
 const m=l.match(/(?:under|below|less than|تحت)\s*(?:aed)?\s*(\d+)/);if(m)bud=m[1];
@@ -187,7 +187,7 @@ show(10)}});
 ["d1","d2"].forEach(i=>$("#"+i).addEventListener("change",fixRange));$("#srcs").addEventListener("change",updSrc);["wem","wbud","wtype"].forEach(i=>$("#"+i).addEventListener("change",weekend));
 if(localStorage.th)document.body.dataset.t=localStorage.th;
 applyLang();show(0);
-(function(){const V="0.5";fetch(location.pathname+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const V="([\d.]+)"/);if(m&&m[1]!==V&&!sessionStorage.rl){sessionStorage.rl=1;location.replace(location.pathname+"?v="+m[1]+"&t="+Date.now())}}).catch(()=>{})})();
+(function(){const V="0.5.1";fetch(location.pathname+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const V="([\d.]+)"/);if(m&&m[1]!==V&&!sessionStorage.rl){sessionStorage.rl=1;location.replace(location.pathname+"?v="+m[1]+"&t="+Date.now())}}).catch(()=>{})})();
 window.mapObj=L_map();function L_map(){if(!window.L)return null;const m=window.L.map("mapbox").setView([24.9,55.6],8);window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors"}).addTo(m);
 Object.entries(EM).forEach(([k,v])=>window.L.marker([v[2],v[3]]).addTo(m).bindTooltip(v[0]).on("click",()=>{$("#em").value=k;$("#q").value="things to do";$("#cat").value="";show(1,true);runSearch()}));return m}
 </script></body></html>
