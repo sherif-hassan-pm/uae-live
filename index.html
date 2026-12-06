@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <title>UAE LIVE - Discover. Explore. Experience.</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -57,9 +57,11 @@ table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);
 #bnav button{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;padding:4px 8px;border-radius:14px;cursor:pointer;flex:1;transition:.2s}
 #bnav button span{font-size:21px;transition:.2s}#bnav button.on{color:var(--ac2)}#bnav button.on span{transform:translateY(-3px) scale(1.2)}
 body.more #nav{display:grid;position:fixed;bottom:66px;inset-inline:10px;grid-template-columns:repeat(2,1fr);background:var(--card);padding:12px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.3);z-index:40;animation:fade .25s}
-@media(min-width:820px){#bnav{display:none}body{padding-bottom:20px}#nav{display:flex}.hero h1{font-size:42px}.hero{padding:44px 38px 34px}.sbox{max-width:640px}}
+@media(min-width:820px){.hero h1{font-size:42px}.hero{padding:44px 38px 34px}.sbox{max-width:640px}}
+@media(min-width:1100px) and (pointer:fine){#bnav{display:none}body{padding-bottom:20px}#nav{display:flex}}
+#bnav{transform:translateZ(0);will-change:transform}.ver{font-size:10px;color:var(--mut);text-align:center;padding:14px 0 6px}.vtag{font-size:9px;font-weight:700;background:linear-gradient(135deg,#ff4f6d,#ff8a3d);color:#fff;border-radius:8px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle;-webkit-text-fill-color:#fff}
 </style></head><body data-t="light">
-<header><div class="logo">UAE LIVE<small data-i="tag">Discover. Explore. Experience.</small></div>
+<header><div class="logo">UAE LIVE<span class="vtag">v0.3</span><small data-i="tag">Discover. Explore. Experience.</small></div>
 <nav id="nav"></nav><div class="sp"></div><button class="btn" id="lang">AR</button><button class="btn" id="theme">◐</button></header>
 <main>
 <section id="home" class="on"><div class="hero"><h1 data-i="q">What would you like to experience?</h1><p data-i="herop"></p>
@@ -89,6 +91,7 @@ body.more #nav{display:grid;position:fixed;bottom:66px;inset-inline:10px;grid-te
 <section id="ai"><h2 data-i="ai"></h2><div class="chat" id="chat"></div><input id="aiq" type="text" data-ph="aiph"><p class="mut" data-i="aino"></p></section>
 <section id="admin"><h2 data-i="adm"></h2><div class="note" data-i="admn"></div><div style="overflow:auto"><table id="srctab"></table></div></section>
 </main>
+<div class="ver">UAE LIVE v0.3 · 7 Dec 2026</div>
 <div id="bnav"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -171,6 +174,7 @@ show(10)}});
 ["wem","wbud","wtype"].forEach(i=>$("#"+i).addEventListener("change",weekend));
 if(localStorage.th)document.body.dataset.t=localStorage.th;
 applyLang();show(0);
+(function(){const V="0.3";fetch(location.pathname+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const V="([\d.]+)"/);if(m&&m[1]!==V&&!sessionStorage.rl){sessionStorage.rl=1;location.replace(location.pathname+"?v="+m[1]+"&t="+Date.now())}}).catch(()=>{})})();
 window.mapObj=L_map();function L_map(){if(!window.L)return null;const m=window.L.map("mapbox").setView([24.9,55.6],8);window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors"}).addTo(m);
 Object.entries(EM).forEach(([k,v])=>window.L.marker([v[2],v[3]]).addTo(m).bindTooltip(v[0]).on("click",()=>{$("#em").value=k;$("#q").value="things to do";$("#cat").value="";show(1);runSearch()}));return m}
 </script></body></html>
