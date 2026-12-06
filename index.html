@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE LIVE - Discover. Explore. Experience.</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#fff;--fg:#14213d;--card:#f5f7fb;--ac:#c8102e;--ac2:#0b7a75;--mut:#5b6678;--bd:#dde3ee}
+[data-t=dark]{--bg:#0e1420;--fg:#eaf0ff;--card:#18212f;--mut:#9aa7bd;--bd:#2a3648}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Tahoma,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ac)}.logo small{color:var(--mut);font-weight:400;font-size:11px;display:block}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}nav button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:7px 11px;border-radius:18px;cursor:pointer;white-space:nowrap;font-size:13px}
+nav button.on,.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1100px;margin:auto;padding:14px}section{display:none}section.on{display:block}
+h1,h2{margin:.4em 0}.hero{background:linear-gradient(120deg,#0b7a75,#14213d);color:#fff;border-radius:16px;padding:22px}
+.hero input{width:100%;padding:13px;border-radius:12px;border:0;font-size:16px;margin-top:10px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+select,input[type=date],input[type=number],input[type=text]{padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:16px}.mut{color:var(--mut);font-size:12.5px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;background:#ffe9a8;color:#5a4300}
+.badge.ext{background:#d6ecff;color:#0a3b6b}.badge.demo{background:#eee;color:#444}
+.card a.go{margin-top:auto;text-align:center;text-decoration:none;background:var(--ac2);color:#fff;border-radius:10px;padding:8px;font-size:14px}
+.fav{align-self:flex-end;cursor:pointer;background:none;border:0;font-size:18px;color:var(--ac)}
+#mapbox{height:420px;border-radius:14px}.note{background:var(--card);border-left:4px solid var(--ac);padding:10px;border-radius:8px;margin:10px 0;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:start;vertical-align:top}
+.chat{height:280px;overflow:auto;background:var(--card);border-radius:12px;padding:10px;margin-bottom:8px}.msg{margin:6px 0}.msg b{color:var(--ac)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips label{font-size:12px;background:var(--card);border:1px solid var(--bd);padding:4px 8px;border-radius:12px}
+</style></head><body data-t="light">
+<header><div class="logo">UAE LIVE<small data-i="tag">Discover. Explore. Experience.</small></div>
+<nav id="nav"></nav><button class="btn" id="lang">AR</button><button class="btn" id="theme">◐</button></header>
+<main>
+<section id="home" class="on"><div class="hero"><h1 data-i="q">What would you like to experience?</h1>
+<input id="hq" data-ph="q" placeholder="What would you like to experience?"></div>
+<div class="note" data-i="honest"></div>
+<h2 data-i="quick">Quick searches</h2><div class="chips" id="quick"></div>
+<h2 data-i="wk">This weekend in UAE</h2><div id="homewk" class="mut"></div></section>
+
+<section id="search"><h2 id="stitle"></h2>
+<div class="filters">
+<input id="q" type="text" data-ph="kw">
+<select id="em"></select><select id="cat"></select>
+<input id="d1" type="date"><input id="d2" type="date">
+<input id="budget" type="number" min="0" data-ph="budget">
+<select id="who"><option value="">👥</option><option value="family">Family</option><option value="kids">Kids</option><option value="couple">Couple</option><option value="free">Free</option></select>
+</div>
+<div class="chips" id="srcs"></div>
+<button class="btn pri" id="go" data-i="search">Search all sources</button>
+<div class="note" data-i="howres"></div><div class="grid" id="res"></div></section>
+
+<section id="weekend"><h2 data-i="wk"></h2><div class="filters"><select id="wem"></select><input id="wbud" type="number" min="0" data-ph="budget"><select id="wtype"></select></div><div id="wk"></div></section>
+<section id="mapsec"><h2 data-i="map"></h2><div id="mapbox"></div><p class="mut" data-i="maphint"></p></section>
+<section id="favs"><h2 data-i="favs"></h2><div class="grid" id="favlist"></div></section>
+<section id="bookings"><h2 data-i="bk"></h2><div class="note" data-i="bkn"></div></section>
+<section id="ai"><h2 data-i="ai"></h2><div class="chat" id="chat"></div><input id="aiq" type="text" data-ph="aiph"><p class="mut" data-i="aino"></p></section>
+<section id="admin"><h2 data-i="adm"></h2><div class="note" data-i="admn"></div><div style="overflow:auto"><table id="srctab"></table></div></section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const SOURCES=[ // method: direct = site search URL verified to load; gsite = Google site-restricted search (site has no verified public search URL); home = official site only
+{id:"gyg",n:"GetYourGuide",t:"trips",m:"direct",u:q=>"https://www.getyourguide.com/s/?q="+q,home:"https://www.getyourguide.com/",api:"Partner API (approval needed)"},
+{id:"grp",n:"Groupon UAE",t:"offers",m:"direct",u:q=>"https://www.groupon.ae/search?query="+q,home:"https://www.groupon.ae/",api:"None found"},
+{id:"vir",n:"Virgin Megastore Tickets",t:"events",m:"direct",u:q=>"https://tickets.virginmegastore.me/search?q="+q,home:"https://tickets.virginmegastore.me/",api:"None found"},
+{id:"pl",n:"Platinumlist",t:"events",m:"gsite",d:"platinumlist.net",home:"https://platinumlist.net/",api:"Discovery API + affiliate (key needed)"},
+{id:"via",n:"Viator",t:"trips",m:"gsite",d:"viator.com",home:"https://www.viator.com/",api:"Affiliate API (free signup)"},
+{id:"klk",n:"Klook",t:"trips",m:"gsite",d:"klook.com",home:"https://www.klook.com/",api:"Affiliate/partner (approval)"},
+{id:"hdo",n:"Headout",t:"trips",m:"gsite",d:"headout.com",home:"https://www.headout.com/",api:"Affiliate/API (partner account)"},
+{id:"tm",n:"Ticketmaster UAE",t:"events",m:"gsite",d:"ticketmaster.ae",home:"https://www.ticketmaster.ae/",api:"Discovery API (company email needed)"},
+{id:"cob",n:"Cobone",t:"offers",m:"gsite",d:"cobone.com",home:"https://www.cobone.com/",api:"TradeTracker affiliate only"},
+{id:"thr",n:"Thrillark",t:"trips",m:"gsite",d:"thrillark.com",home:"https://www.thrillark.com/",api:"None found"},
+{id:"vd",n:"Visit Dubai / Dubai Calendar",t:"events",m:"gsite",d:"visitdubai.com",home:"https://www.visitdubai.com/en/festivals-and-events/dubai-events-calendar",api:"None official"},
+{id:"vad",n:"Visit Abu Dhabi",t:"events",m:"gsite",d:"visitabudhabi.ae",home:"https://visitabudhabi.ae/",api:"None found"},
+{id:"vsh",n:"Visit Sharjah",t:"events",m:"gsite",d:"visitsharjah.com",home:"https://www.visitsharjah.com/",api:"None found"},
+{id:"she",n:"Sharjah Events",t:"events",m:"gsite",d:"sharjahevents.ae",home:"https://www.sharjahevents.ae/",api:"None found"},
+{id:"rak",n:"Visit Ras Al Khaimah",t:"trips",m:"gsite",d:"visitrasalkhaimah.com",home:"https://visitrasalkhaimah.com/",api:"None found"},
+{id:"fuj",n:"Fujairah Adventures",t:"trips",m:"gsite",d:"fujairahadventures.ae",home:"https://www.fujairahadventures.ae/",api:"None found"}];
+const EM={abudhabi:["Abu Dhabi","أبوظبي",24.4539,54.3773],dubai:["Dubai","دبي",25.2048,55.2708],sharjah:["Sharjah","الشارقة",25.3463,55.4209],ajman:["Ajman","عجمان",25.4052,55.5136],rak:["Ras Al Khaimah","رأس الخيمة",25.7895,55.9432],fujairah:["Fujairah","الفجيرة",25.1288,56.3265],uaq:["Umm Al Quwain","أم القيوين",25.5647,55.5552]};
+const CATS={"":["All categories","كل الفئات",""],concerts:["Concerts & live music","حفلات",'concerts'],festivals:["Festivals & culture","مهرجانات",'festival'],family:["Family & kids","عائلة وأطفال",'family kids'],sports:["Sports","رياضة",'sports'],comedy:["Comedy & theatre","كوميديا ومسرح",'comedy show'],exhib:["Exhibitions","معارض",'exhibition'],safari:["Desert safari","سفاري",'desert safari'],mountain:["Mountain & hiking","جبال ومشي",'hiking mountain'],camp:["Camping & glamping","تخييم",'camping glamping'],beach:["Beach & water sports","شاطئ ورياضات مائية",'beach water sports'],boat:["Boat, yacht & dhow","قوارب ويخوت",'yacht dhow cruise'],dive:["Diving & snorkeling","غوص",'diving snorkeling'],themepark:["Theme parks","مدن ملاهي",'theme park'],free:["Free activities","أنشطة مجانية",'free things to do'],offers:["Offers & deals","عروض",'offer deal']};
+const T={en:{tag:"Discover. Explore. Experience.",q:"What would you like to experience?",honest:"UAE LIVE searches many UAE sites at once and sends you to each official page. It does not show prices, availability or discounts of its own: those are only on the provider's page. Cards marked EXTERNAL BOOKING are handled and paid on the provider's website.",quick:"Quick searches",wk:"This weekend in UAE",search:"Search all sources",howres:"Each card opens that provider's own search for your query. Results, prices and availability are shown by the provider, not by UAE LIVE.",map:"Map Explorer",maphint:"Click an Emirate to search it.",favs:"My Favorites",bk:"My Bookings",bkn:"Bookings are made and confirmed on the provider's site, so none can appear here yet. Integrated booking needs partner API access.",ai:"AI Assistant",aino:"Rule-based assistant for now. It turns your request into a search across the sources. It never invents events, prices or availability.",adm:"Admin: Sources",admn:"Integration status as checked on 6 Dec 2026. No source is connected through an API yet, so no listing carries the LIVE label. Sync logs, prices and freshness will appear here once an API key is added.",kw:"Search keywords",budget:"Budget (AED)",aiph:"e.g. family activities in Dubai this weekend",ext:"EXTERNAL BOOKING",open:"Open on",official:"Official site",allem:"All Emirates",nav:["Home","Live Events","Trips & Adventures","Offers & Deals","Weekend Planner","Family & Kids","Free Activities","Map Explorer","My Favorites","My Bookings","AI Assistant","Admin"],cols:["Source","Type","Integration today","API option","Official site"],sat:"Saturday",fri:"Friday",sun:"Sunday",viaG:"via Google site search",direct:"provider search"},
+ar:{tag:"اكتشف. استكشف. عِش التجربة.",q:"ماذا تريد أن تجرب؟",honest:"يبحث UAE LIVE في مواقع إماراتية كثيرة معاً ويحولك إلى الصفحة الرسمية لكل مزود. لا يعرض أسعاراً أو توفراً أو خصومات من عنده، فهي تظهر فقط في صفحة المزود. البطاقات المعلّمة حجز خارجي يتم الحجز والدفع فيها على موقع المزود.",quick:"بحث سريع",wk:"عطلة نهاية الأسبوع في الإمارات",search:"ابحث في كل المصادر",howres:"كل بطاقة تفتح بحث المزود نفسه. النتائج والأسعار والتوفر يعرضها المزود وليس UAE LIVE.",map:"الخريطة",maphint:"اضغط على إمارة للبحث فيها.",favs:"المفضلة",bk:"حجوزاتي",bkn:"تتم الحجوزات وتؤكد على موقع المزود، لذلك لا تظهر هنا بعد.",ai:"المساعد الذكي",aino:"مساعد بسيط حالياً. يحول طلبك إلى بحث في المصادر. لا يخترع فعاليات أو أسعاراً أو توفراً.",adm:"الإدارة: المصادر",admn:"حالة الربط بتاريخ 6 ديسمبر 2026. لا يوجد مصدر مربوط عبر API بعد، لذلك لا توجد شارة مباشر. ستظهر السجلات والأسعار عند إضافة مفتاح API.",kw:"كلمات البحث",budget:"الميزانية (درهم)",aiph:"مثال: أنشطة عائلية في دبي هذا الأسبوع",ext:"حجز خارجي",open:"افتح في",official:"الموقع الرسمي",allem:"كل الإمارات",nav:["الرئيسية","فعاليات","رحلات ومغامرات","عروض","مخطط العطلة","عائلة وأطفال","مجاني","الخريطة","المفضلة","حجوزاتي","المساعد","الإدارة"],cols:["المصدر","النوع","الربط حالياً","خيار API","الموقع الرسمي"],sat:"السبت",fri:"الجمعة",sun:"الأحد",viaG:"عبر بحث جوجل",direct:"بحث المزود"}};
+let L=localStorage.lang||"en",favs=JSON.parse(localStorage.favs||"[]");
+const $=s=>document.querySelector(s),t=k=>T[L][k];
+const PAGES=[["home"],["search","events"],["search","trips"],["search","offers"],["weekend"],["search","family"],["search","free"],["mapsec"],["favs"],["bookings"],["ai"],["admin"]];
+function applyLang(){document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";$("#lang").textContent=L=="ar"?"EN":"AR";
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[L][e.dataset.i]);document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=T[L][e.dataset.ph]);
+$("#nav").innerHTML=PAGES.map((p,i)=>`<button data-p="${i}">${T[L].nav[i]}</button>`).join("");
+const eo=(first)=>`<option value="">${first}</option>`+Object.entries(EM).map(([k,v])=>`<option value="${k}">${v[L=="ar"?1:0]}</option>`).join("");
+const cur=[$("#em").value,$("#wem").value];$("#em").innerHTML=eo(t("allem"));$("#wem").innerHTML=eo(t("allem"));$("#em").value=cur[0];$("#wem").value=cur[1];
+$("#cat").innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v[L=="ar"?1:0]}</option>`).join("");
+$("#wtype").innerHTML=[["all","All"],["family","Family"],["romantic","Romantic"],["adventure","Adventure"],["free","Free"],["budget","Budget"],["luxury","Luxury"]].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");
+$("#quick").innerHTML=["desert safari","concerts tonight","family activities","free things to do","dhow cruise","Hatta","Jebel Jais","Liwa","Al Ain","Sir Bani Yas"].map(x=>`<button class="btn" data-qs="${x}">${x}</button>`).join("");
+$("#srcs").innerHTML=SOURCES.map(s=>`<label><input type="checkbox" data-s="${s.id}" checked> ${s.n}</label>`).join("");
+renderAdmin();renderFavs();weekend()}
+function show(i,keep){const p=PAGES[i];document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));$("#"+p[0]).classList.add("on");
+document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("on",j==i));
+if(p[0]=="search"){const m={events:["Live Events","فعاليات"],trips:["Trips & Adventures","رحلات ومغامرات"],offers:["Offers & Deals","عروض"],family:["Family & Kids","عائلة وأطفال"],free:["Free Activities","أنشطة مجانية"]}[p[1]];$("#stitle").textContent=m[L=="ar"?1:0];
+if(keep){document.querySelectorAll('#srcs input').forEach(c=>c.checked=true);return}
+const pre={events:"events",trips:"things to do",offers:"offers deals",family:"family kids",free:"free"}[p[1]];if(!$("#q").value)$("#q").value=pre;
+const types={events:["events"],trips:["trips"],offers:["offers"],family:null,free:null}[p[1]];document.querySelectorAll("#srcs input").forEach(c=>{const s=SOURCES.find(x=>x.id==c.dataset.s);c.checked=!types||types.includes(s.t)||s.t=="events"&&p[1]=="trips"&&false});$("#cat").value=p[1]=="family"?"family":p[1]=="free"?"free":p[1]=="offers"?"offers":"";}
+if(p[0]=="map"&&window.mapObj)setTimeout(()=>mapObj.invalidateSize(),50);window.scrollTo(0,0)}
+function buildQuery(){const cat=CATS[$("#cat").value][2],em=$("#em").value,w=$("#who").value;let parts=[$("#q").value.trim()];if(cat&&!parts[0].toLowerCase().includes(cat))parts.push(cat);if(w&&w!="couple")parts.push(w);if(w=="couple")parts.push("romantic");parts.push(em?EM[em][0]:"UAE");return parts.filter(Boolean).join(" ")}
+function runSearch(){const base=buildQuery(),sel=[...document.querySelectorAll("#srcs input:checked")].map(c=>c.dataset.s);const d1=$("#d1").value,d2=$("#d2").value,bud=$("#budget").value;
+$("#res").innerHTML=SOURCES.filter(s=>sel.includes(s.id)).map(s=>{const q=encodeURIComponent(base);const url=s.m=="direct"?s.u(q):"https://www.google.com/search?q="+encodeURIComponent("site:"+s.d+" "+base);
+const id=s.id+"|"+base;return`<div class="card"><button class="fav" data-fav="${encodeURIComponent(JSON.stringify({n:s.n,q:base,url}))}">${favs.some(f=>f.url==url)?"♥":"♡"}</button><h3>${s.n}</h3><div class="mut">${base}${d1?" · "+d1+(d2?" → "+d2:""):""}${bud?" · ≤ AED "+bud:""}</div><div><span class="badge ext">${t("ext")}</span> <span class="badge">${s.m=="direct"?t("direct"):t("viaG")}</span></div><div class="mut">Date and budget are not sent to the provider: set them on its page.</div><a class="go" target="_blank" rel="noopener" href="${url}">${t("open")} ${s.n} ↗</a><a class="mut" target="_blank" rel="noopener" href="${s.home}">${t("official")}</a></div>`}).join("")}
+function renderFavs(){$("#favlist").innerHTML=favs.map(f=>`<div class="card"><h3>${f.n}</h3><div class="mut">${f.q}</div><a class="go" target="_blank" rel="noopener" href="${f.url}">${t("open")} ↗</a></div>`).join("")||"<p class=mut>♡</p>"}
+function renderAdmin(){$("#srctab").innerHTML=`<tr>${t("cols").map(c=>`<th>${c}</th>`).join("")}</tr>`+SOURCES.map(s=>`<tr><td>${s.n}</td><td>${s.t}</td><td>${s.m=="direct"?"Search deep link":"Google site-search link"} (EXTERNAL BOOKING)</td><td>${s.api}</td><td><a href="${s.home}" target="_blank" rel="noopener">${new URL(s.home).hostname}</a></td></tr>`).join("")}
+function nextWeekend(){const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Dubai"}));const d=new Date(now);d.setHours(0,0,0,0);const dow=d.getDay();const add=dow==5||dow==6?0:dow==0?5:(5-dow);const fri=new Date(d);if(dow==6)fri.setDate(d.getDate()-1);else fri.setDate(d.getDate()+add);return [0,1,2].map(i=>{const x=new Date(fri);x.setDate(fri.getDate()+i);return x})}
+function weekend(){const days=nextWeekend(),em=$("#wem").value,ty=$("#wtype").value,bud=$("#wbud").value;const ideas={all:["things to do","things to do","family activities"],family:["family activities","kids","family activities"],romantic:["romantic dinner","sunset cruise","romantic"],adventure:["adventure","desert safari","hiking"],free:["free things to do","free events","free family"],budget:["cheap things to do","budget tours","free events"],luxury:["luxury experience","yacht","luxury"]}[ty];
+const names=[t("fri"),t("sat"),t("sun")];const fmt=d=>d.toLocaleDateString(L=="ar"?"ar-AE":"en-GB",{day:"numeric",month:"short",year:"numeric"});
+const html=days.map((d,i)=>{const q=[ideas[i],bud?"under AED "+bud:"",em?EM[em][0]:"UAE"].filter(Boolean).join(" ");const links=["gyg","grp","vir"].map(id=>{const s=SOURCES.find(x=>x.id==id);return`<a class="btn" target="_blank" rel="noopener" href="${s.u(encodeURIComponent(q))}">${s.n} ↗</a>`}).join(" ");return`<div class="card" style="margin:8px 0"><h3>${names[i]} · ${fmt(d)}</h3><div class="mut">${q}</div><div class="chips">${links}</div></div>`}).join("");
+$("#wk").innerHTML=html+`<p class="mut">${L=="ar"?"التواريخ محسوبة بتوقيت الإمارات. الاقتراحات روابط بحث وليست فعاليات مؤكدة.":"Dates use UAE time. Suggestions are search links, not confirmed events."}</p>`;$("#homewk").innerHTML=names.map((n,i)=>n+" "+fmt(days[i])).join(" · ")}
+function ai(txt){const l=txt.toLowerCase();let em="",cat="",who="",bud="";for(const[k,v]of Object.entries(EM))if(l.includes(v[0].toLowerCase())||l.includes(v[1]))em=k;if(l.includes("sharjah"))em="sharjah";
+const m=l.match(/(?:under|below|less than|تحت)\s*(?:aed)?\s*(\d+)/);if(m)bud=m[1];
+if(/safari/.test(l))cat="safari";else if(/mountain|hike|hiking|جبل/.test(l))cat="mountain";else if(/concert|music|حفل/.test(l))cat="concerts";else if(/offer|deal|discount|عرض/.test(l))cat="offers";else if(/free|مجان/.test(l))cat="free";else if(/romantic|couple/.test(l)){cat="boat";who="couple"}else if(/family|kids|عائل/.test(l))cat="family";
+const wk=/weekend|نهاية الأسبوع|العطلة/.test(l);const tonight=/tonight|today|الليلة|اليوم/.test(l);
+let kw=cat?"":txt;if(tonight)kw=(kw+" events tonight").trim();
+$("#q").value=kw;$("#em").value=em;$("#cat").value=cat;$("#who").value=who;$("#budget").value=bud;
+const desc=[em&&EM[em][0],cat&&CATS[cat][0],bud&&"AED "+bud,wk&&"weekend",tonight&&"tonight"].filter(Boolean).join(", ")||"keywords";
+if(wk){$("#wem").value=em;$("#wbud").value=bud;weekend();show(4);return"Weekend plan opened ("+desc+"). Each day links to provider searches."}
+show(1,true);runSearch();return"I searched "+SOURCES.length+" sources ("+desc+"). I can't see prices or availability myself: open a card to see the provider's own results."}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.p!=null)show(+b.dataset.p);if(b.dataset.qs){$("#q").value=b.dataset.qs;$("#cat").value="";show(1);runSearch()}
+if(b.id=="go")runSearch();if(b.id=="lang"){L=L=="en"?"ar":"en";localStorage.lang=L;applyLang()}if(b.id=="theme"){const d=document.body.dataset.t=="dark"?"light":"dark";document.body.dataset.t=d;localStorage.th=d}
+if(b.dataset.fav){const f=JSON.parse(decodeURIComponent(b.dataset.fav)),i=favs.findIndex(x=>x.url==f.url);i<0?favs.push(f):favs.splice(i,1);localStorage.favs=JSON.stringify(favs);b.textContent=i<0?"♥":"♡";renderFavs()}});
+$("#hq").addEventListener("keydown",e=>{if(e.key=="Enter"){$("#q").value=e.target.value;show(1);runSearch()}});
+$("#aiq").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.value.trim()){const v=e.target.value;e.target.value="";$("#chat").innerHTML+=`<div class="msg"><b>You:</b> ${v.replace(/</g,"&lt;")}</div>`;const r=ai(v);$("#chat").innerHTML+=`<div class="msg"><b>UAE LIVE:</b> ${r}</div>`;
+// stay on assistant page so the answer is visible; results are on the search page
+show(10)}});
+["wem","wbud","wtype"].forEach(i=>$("#"+i).addEventListener("change",weekend));
+if(localStorage.th)document.body.dataset.t=localStorage.th;
+applyLang();show(0);
+window.mapObj=L_map();function L_map(){if(!window.L)return null;const m=window.L.map("mapbox").setView([24.9,55.6],8);window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors"}).addTo(m);
+Object.entries(EM).forEach(([k,v])=>window.L.marker([v[2],v[3]]).addTo(m).bindTooltip(v[0]).on("click",()=>{$("#em").value=k;$("#q").value="things to do";$("#cat").value="";show(1);runSearch()}));return m}
+</script></body></html>
