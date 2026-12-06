@@ -109,20 +109,20 @@ function weekend(){const days=nextWeekend(),em=$("#wem").value,ty=$("#wtype").va
 const names=[t("fri"),t("sat"),t("sun")];const fmt=d=>d.toLocaleDateString(L=="ar"?"ar-AE":"en-GB",{day:"numeric",month:"short",year:"numeric"});
 const html=days.map((d,i)=>{const q=[ideas[i],bud?"under AED "+bud:"",em?EM[em][0]:"UAE"].filter(Boolean).join(" ");const links=["gyg","grp","vir"].map(id=>{const s=SOURCES.find(x=>x.id==id);return`<a class="btn" target="_blank" rel="noopener" href="${s.u(encodeURIComponent(q))}">${s.n} ↗</a>`}).join(" ");return`<div class="card" style="margin:8px 0"><h3>${names[i]} · ${fmt(d)}</h3><div class="mut">${q}</div><div class="chips">${links}</div></div>`}).join("");
 $("#wk").innerHTML=html+`<p class="mut">${L=="ar"?"التواريخ محسوبة بتوقيت الإمارات. الاقتراحات روابط بحث وليست فعاليات مؤكدة.":"Dates use UAE time. Suggestions are search links, not confirmed events."}</p>`;$("#homewk").innerHTML=names.map((n,i)=>n+" "+fmt(days[i])).join(" · ")}
-function ai(txt){const l=txt.toLowerCase();let em="",cat="",who="",bud="";for(const[k,v]of Object.entries(EM))if(l.includes(v[0].toLowerCase())||l.includes(v[1]))em=k;if(l.includes("sharjah"))em="sharjah";
+let lastPage=1;function ai(txt){const l=txt.toLowerCase();let em="",cat="",who="",bud="";for(const[k,v]of Object.entries(EM))if(l.includes(v[0].toLowerCase())||l.includes(v[1]))em=k;if(l.includes("sharjah"))em="sharjah";
 const m=l.match(/(?:under|below|less than|تحت)\s*(?:aed)?\s*(\d+)/);if(m)bud=m[1];
 if(/safari/.test(l))cat="safari";else if(/mountain|hike|hiking|جبل/.test(l))cat="mountain";else if(/concert|music|حفل/.test(l))cat="concerts";else if(/offer|deal|discount|عرض/.test(l))cat="offers";else if(/free|مجان/.test(l))cat="free";else if(/romantic|couple/.test(l)){cat="boat";who="couple"}else if(/family|kids|عائل/.test(l))cat="family";
 const wk=/weekend|نهاية الأسبوع|العطلة/.test(l);const tonight=/tonight|today|الليلة|اليوم/.test(l);
 let kw=cat?"":txt;if(tonight)kw=(kw+" events tonight").trim();
 $("#q").value=kw;$("#em").value=em;$("#cat").value=cat;$("#who").value=who;$("#budget").value=bud;
 const desc=[em&&EM[em][0],cat&&CATS[cat][0],bud&&"AED "+bud,wk&&"weekend",tonight&&"tonight"].filter(Boolean).join(", ")||"keywords";
-if(wk){$("#wem").value=em;$("#wbud").value=bud;weekend();show(4);return"Weekend plan opened ("+desc+"). Each day links to provider searches."}
-show(1,true);runSearch();return"I searched "+SOURCES.length+" sources ("+desc+"). I can't see prices or availability myself: open a card to see the provider's own results."}
+if(wk){$("#wem").value=em;$("#wbud").value=bud;weekend();lastPage=4;show(4);return"Weekend plan opened ("+desc+"). Each day links to provider searches."}
+lastPage=1;show(1,true);runSearch();return"I searched "+SOURCES.length+" sources ("+desc+"). I can't see prices or availability myself: open a card to see the provider's own results."}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.p!=null)show(+b.dataset.p);if(b.dataset.qs){$("#q").value=b.dataset.qs;$("#cat").value="";show(1);runSearch()}
-if(b.id=="go")runSearch();if(b.id=="lang"){L=L=="en"?"ar":"en";localStorage.lang=L;applyLang()}if(b.id=="theme"){const d=document.body.dataset.t=="dark"?"light":"dark";document.body.dataset.t=d;localStorage.th=d}
+if(b.dataset.r){show(+b.dataset.r,true)}if(b.id=="go")runSearch();if(b.id=="lang"){L=L=="en"?"ar":"en";localStorage.lang=L;applyLang()}if(b.id=="theme"){const d=document.body.dataset.t=="dark"?"light":"dark";document.body.dataset.t=d;localStorage.th=d}
 if(b.dataset.fav){const f=JSON.parse(decodeURIComponent(b.dataset.fav)),i=favs.findIndex(x=>x.url==f.url);i<0?favs.push(f):favs.splice(i,1);localStorage.favs=JSON.stringify(favs);b.textContent=i<0?"♥":"♡";renderFavs()}});
 $("#hq").addEventListener("keydown",e=>{if(e.key=="Enter"){$("#q").value=e.target.value;show(1);runSearch()}});
-$("#aiq").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.value.trim()){const v=e.target.value;e.target.value="";$("#chat").innerHTML+=`<div class="msg"><b>You:</b> ${v.replace(/</g,"&lt;")}</div>`;const r=ai(v);$("#chat").innerHTML+=`<div class="msg"><b>UAE LIVE:</b> ${r}</div>`;
+$("#aiq").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.value.trim()){const v=e.target.value;e.target.value="";$("#chat").innerHTML+=`<div class="msg"><b>You:</b> ${v.replace(/</g,"&lt;")}</div>`;const r=ai(v);$("#chat").innerHTML+=`<div class="msg"><b>UAE LIVE:</b> ${r} <button class="btn pri" data-r="${lastPage}">${L=="ar"?"افتح النتائج":"Open results"}</button></div>`;
 // stay on assistant page so the answer is visible; results are on the search page
 show(10)}});
 ["wem","wbud","wtype"].forEach(i=>$("#"+i).addEventListener("change",weekend));
