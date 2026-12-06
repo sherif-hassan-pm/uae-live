@@ -36,7 +36,7 @@ h1,h2{margin:.5em 0 .4em;letter-spacing:-.5px}h2{font-size:21px}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0;background:var(--card);padding:12px;border-radius:18px;box-shadow:var(--sh)}
 select,input[type=date],input[type=number],input[type=text]{padding:10px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--fg);width:100%;font-size:14px}
 select:focus,input:focus{outline:0;border-color:var(--ac2)}
-.dr{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);padding:10px;border-radius:14px}.dr label{font-size:12px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;gap:4px}.dr .chips,.dr .mut{grid-column:1/-1;margin:0}
+.dr{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);padding:10px;border-radius:14px}.dr input{min-width:0;max-width:100%;padding:8px 6px;font-size:13px}.dr label{min-width:0;font-size:12px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;gap:4px}.dr .chips,.dr .mut{grid-column:1/-1;margin:0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips label{font-size:12px;background:var(--card);padding:5px 10px;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:.28s;animation:fade .5s both;position:relative}
@@ -62,7 +62,7 @@ body.more #nav{display:grid !important;position:fixed;bottom:70px;left:10px;righ
 @media(min-width:1100px) and (pointer:fine){#nav{display:flex}}
 [dir=rtl] .fav{right:auto;left:10px}#bnav{transform:translateZ(0);will-change:transform}.ver{font-size:10px;color:var(--mut);text-align:center;padding:14px 0 6px}.vtag{font-size:9px;font-weight:700;background:linear-gradient(135deg,#ff4f6d,#ff8a3d);color:#fff;border-radius:8px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle;-webkit-text-fill-color:#fff}
 </style></head><body data-t="light">
-<header><div class="logo">UAE LIVE<span class="vtag">v0.4</span><small data-i="tag">Discover. Explore. Experience.</small></div>
+<header><div class="logo">UAE LIVE<span class="vtag">v0.4.1</span><small data-i="tag">Discover. Explore. Experience.</small></div>
 <nav id="nav"></nav><div class="sp"></div><button class="btn" id="lang">AR</button><button class="btn" id="theme">◐</button></header>
 <main>
 <section id="home" class="on"><div class="hero"><h1 data-i="q">What would you like to experience?</h1><p data-i="herop"></p>
@@ -92,7 +92,7 @@ body.more #nav{display:grid !important;position:fixed;bottom:70px;left:10px;righ
 <section id="ai"><h2 data-i="ai"></h2><div class="chat" id="chat"></div><input id="aiq" type="text" data-ph="aiph"><p class="mut" data-i="aino"></p></section>
 <section id="admin"><h2 data-i="adm"></h2><div class="note" data-i="admn"></div><div style="overflow:auto"><table id="srctab"></table></div></section>
 </main>
-<div class="ver">UAE LIVE v0.4 · 7 Dec 2026</div>
+<div class="ver">UAE LIVE v0.4.1 · 7 Dec 2026</div>
 <div id="bnav"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -185,7 +185,7 @@ show(10)}});
 ["d1","d2"].forEach(i=>$("#"+i).addEventListener("change",fixRange));["wem","wbud","wtype"].forEach(i=>$("#"+i).addEventListener("change",weekend));
 if(localStorage.th)document.body.dataset.t=localStorage.th;
 applyLang();show(0);
-(function(){const V="0.4";fetch(location.pathname+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const V="([\d.]+)"/);if(m&&m[1]!==V&&!sessionStorage.rl){sessionStorage.rl=1;location.replace(location.pathname+"?v="+m[1]+"&t="+Date.now())}}).catch(()=>{})})();
+(function(){const V="0.4.1";fetch(location.pathname+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const V="([\d.]+)"/);if(m&&m[1]!==V&&!sessionStorage.rl){sessionStorage.rl=1;location.replace(location.pathname+"?v="+m[1]+"&t="+Date.now())}}).catch(()=>{})})();
 window.mapObj=L_map();function L_map(){if(!window.L)return null;const m=window.L.map("mapbox").setView([24.9,55.6],8);window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors"}).addTo(m);
 Object.entries(EM).forEach(([k,v])=>window.L.marker([v[2],v[3]]).addTo(m).bindTooltip(v[0]).on("click",()=>{$("#em").value=k;$("#q").value="things to do";$("#cat").value="";show(1);runSearch()}));return m}
 </script></body></html>
