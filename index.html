@@ -97,7 +97,7 @@ if(p[0]=="search"){const m={events:["Live Events","فعاليات"],trips:["Trip
 if(keep){document.querySelectorAll('#srcs input').forEach(c=>c.checked=true);return}
 const pre={events:"events",trips:"things to do",offers:"offers deals",family:"family kids",free:"free"}[p[1]];if(!$("#q").value)$("#q").value=pre;
 const types={events:["events"],trips:["trips"],offers:["offers"],family:null,free:null}[p[1]];document.querySelectorAll("#srcs input").forEach(c=>{const s=SOURCES.find(x=>x.id==c.dataset.s);c.checked=!types||types.includes(s.t)||s.t=="events"&&p[1]=="trips"&&false});$("#cat").value=p[1]=="family"?"family":p[1]=="free"?"free":p[1]=="offers"?"offers":"";}
-if(p[0]=="map"&&window.mapObj)setTimeout(()=>mapObj.invalidateSize(),50);window.scrollTo(0,0)}
+if(p[0]=="mapsec"&&window.mapObj)setTimeout(()=>mapObj.invalidateSize(),100);window.scrollTo(0,0)}
 function buildQuery(){const cat=CATS[$("#cat").value][2],em=$("#em").value,w=$("#who").value;let parts=[$("#q").value.trim()];if(cat&&!parts[0].toLowerCase().includes(cat))parts.push(cat);if(w&&w!="couple")parts.push(w);if(w=="couple")parts.push("romantic");parts.push(em?EM[em][0]:"UAE");return parts.filter(Boolean).join(" ")}
 function runSearch(){const base=buildQuery(),sel=[...document.querySelectorAll("#srcs input:checked")].map(c=>c.dataset.s);const d1=$("#d1").value,d2=$("#d2").value,bud=$("#budget").value;
 $("#res").innerHTML=SOURCES.filter(s=>sel.includes(s.id)).map(s=>{const q=encodeURIComponent(base);const url=s.m=="direct"?s.u(q):"https://www.google.com/search?q="+encodeURIComponent("site:"+s.d+" "+base);
