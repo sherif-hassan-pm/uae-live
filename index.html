@@ -61,8 +61,8 @@ body.more #nav{display:grid !important;position:fixed;bottom:70px;left:10px;righ
 @media(min-width:820px){.hero h1{font-size:42px}.hero{padding:44px 38px 34px}.sbox{max-width:640px}}
 @media(min-width:1100px) and (pointer:fine){#nav{display:flex}}
 [lang=ar] body,[lang=ar] button,[lang=ar] input,[lang=ar] select{font-family:"Cairo","Segoe UI",Tahoma,sans-serif}[lang=ar] *{letter-spacing:0!important}[dir=rtl] .fav{right:auto;left:10px}#bnav{transform:translateZ(0);will-change:transform}.ver{font-size:10px;color:var(--mut);text-align:center;padding:14px 0 6px}.vtag{font-size:9px;font-weight:700;background:linear-gradient(135deg,#ff4f6d,#ff8a3d);color:#fff;border-radius:8px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle;-webkit-text-fill-color:#fff}
-.gh{grid-column:1/-1;font-weight:800;font-size:16px;margin:12px 0 0;padding-bottom:4px;border-bottom:2px solid var(--bd,#e5e0f5)}.sg{width:100%}.sg b{display:block;margin:6px 0 2px;font-size:12px;color:var(--mut)}#gl h3{margin:14px 0 6px}.brief p{line-height:1.7;font-size:15px}.brief small{display:block;color:var(--mut);margin:6px 0}</style></head><body data-t="light">
-<header><div class="logo">UAE LIVE<span class="vtag">v0.7</span><small data-i="tag">Discover. Explore. Experience.</small></div>
+.gh{grid-column:1/-1;font-weight:800;font-size:16px;margin:12px 0 0;padding-bottom:4px;border-bottom:2px solid var(--bd,#e5e0f5)}.sg{width:100%}.sg b{display:block;margin:6px 0 2px;font-size:12px;color:var(--mut)}#gl h3{margin:14px 0 6px}#brief{scroll-margin-top:84px}.brief p{line-height:1.7;font-size:15px}.brief small{display:block;color:var(--mut);margin:6px 0}</style></head><body data-t="light">
+<header><div class="logo">UAE LIVE<span class="vtag">v0.7.1</span><small data-i="tag">Discover. Explore. Experience.</small></div>
 <nav id="nav"></nav><div class="sp"></div><button class="btn" id="lang">AR</button><button class="btn" id="theme">◐</button></header>
 <main>
 <section id="home" class="on"><div class="hero"><h1 data-i="q">What would you like to experience?</h1><p data-i="herop"></p>
@@ -93,7 +93,7 @@ body.more #nav{display:grid !important;position:fixed;bottom:70px;left:10px;righ
 <section id="ai"><h2 data-i="ai"></h2><div class="chat" id="chat"></div><input id="aiq" type="text" data-ph="aiph"><p class="mut" data-i="aino"></p></section>
 <section id="admin"><h2 data-i="adm"></h2><div class="note" data-i="admn"></div><div style="overflow:auto"><table id="srctab"></table></div></section>
 </main>
-<div class="ver">UAE LIVE v0.7 · 7 Dec 2026</div>
+<div class="ver">UAE LIVE v0.7.1 · 7 Dec 2026</div>
 <div id="bnav"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -178,7 +178,7 @@ if(!c||Date.now()-c.t>7*864e5){try{const n=await wfetch(d[0]);n.t=Date.now();c=n
 const src=d[3]?SOURCES.find(x=>x.id==d[3]):null;const sq=encodeURIComponent((d[0].replace(/,.*$/,"").replace(/ \(.*\)/,""))+" things to do");
 const btns=(src?`<a class="go" target="_blank" rel="noopener" href="${src.home}">${t("open")} ${src.n} ${L=="ar"?"↖":"↗"}</a>`:"")+`<button class="btn" data-gq="${i}">${t("bsearch")}</button>`;
 const wl=`https://en.wikipedia.org/wiki/${encodeURIComponent(d[0].replace(/ /g,"_"))}`;
-box.innerHTML=`<div class="card brief"><div class="cb"><h3>${d[L=="ar"?1:0]}</h3>`+(c?`<p>${c.x.replace(/</g,"&lt;")}</p><small>${t("bsrc")} · ${t("bfet")}: ${fdt(c.t)}${L=="ar"&&c.lang=="en"?"<br>"+t("ben"):""}</small><a class="off" target="_blank" rel="noopener" href="${c.url}">${t("bfull")}</a>`:`<p class="mut">${t("bfail")}</p><a class="off" target="_blank" rel="noopener" href="${wl}">${t("bfull")}</a>`)+`<small>${t("bnote")}</small><div class="chips">${btns}</div></div></div>`;box.scrollIntoView({behavior:"smooth",block:"start"})}
+box.innerHTML=`<div class="card brief"><div class="cb"><h3>${d[L=="ar"?1:0]}</h3>`+(c?`<p${L=="ar"&&c.lang=="en"?' dir="ltr" lang="en" style="text-align:left"':""}>${c.x.replace(/</g,"&lt;")}</p><small>${t("bsrc")} · ${t("bfet")}: ${fdt(c.t)}${L=="ar"&&c.lang=="en"?"<br>"+t("ben"):""}</small><a class="off" target="_blank" rel="noopener" href="${c.url}">${t("bfull")}</a>`:`<p class="mut">${t("bfail")}</p><a class="off" target="_blank" rel="noopener" href="${wl}">${t("bfull")}</a>`)+`<small>${t("bnote")}</small><div class="chips">${btns}</div></div></div>`;box.scrollIntoView({behavior:"smooth",block:"start"})}
 function renderGuide(){const ems=Object.keys(EM);$("#gl").innerHTML=ems.map(k=>{const items=DEST.map((d,i)=>[d,i]).filter(x=>x[0][2]==k);return `<h3>${EM[k][L=="ar"?1:0]}</h3><div class="chips">${items.map(x=>`<button class="btn" data-g="${x[1]}">${x[0][L=="ar"?1:0]}</button>`).join("")}</div>`}).join("")}
 function elig(s){const em=$("#em").value;return s.e=="all"||!em||s.e==em}
 let L=localStorage.lang||"en",favs=JSON.parse(localStorage.favs||"[]");
@@ -250,7 +250,7 @@ show(10)}});
 ["d1","d2"].forEach(i=>$("#"+i).addEventListener("change",fixRange));$("#srcs").addEventListener("change",updSrc);$("#em").addEventListener("change",updSrc);$("#scat").addEventListener("change",()=>{const k=$("#scat").value;document.querySelectorAll("#srcs input").forEach(c=>{c.checked=!k||SOURCES.find(x=>x.id==c.dataset.s).c==k});updSrc()});["wem","wbud","wtype"].forEach(i=>$("#"+i).addEventListener("change",weekend));
 if(localStorage.th)document.body.dataset.t=localStorage.th;
 applyLang();show(0);
-(function(){const V="0.7";fetch(location.pathname+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const V="([\d.]+)"/);if(m&&m[1]!==V&&!sessionStorage.rl){sessionStorage.rl=1;location.replace(location.pathname+"?v="+m[1]+"&t="+Date.now())}}).catch(()=>{})})();
+(function(){const V="0.7.1";fetch(location.pathname+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const V="([\d.]+)"/);if(m&&m[1]!==V&&!sessionStorage.rl){sessionStorage.rl=1;location.replace(location.pathname+"?v="+m[1]+"&t="+Date.now())}}).catch(()=>{})})();
 window.mapObj=L_map();function L_map(){if(!window.L)return null;const m=window.L.map("mapbox").setView([24.9,55.6],8);window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors"}).addTo(m);
 window.mk={};Object.entries(EM).forEach(([k,v])=>window.mk[k]=window.L.marker([v[2],v[3]]).addTo(m).bindTooltip(v[L=="ar"?1:0]).on("click",()=>{$("#em").value=k;$("#q").value="things to do";$("#cat").value="";show(1,true);runSearch()}));return m}
 </script></body></html>
